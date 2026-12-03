@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nova Bank</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="shell topbar">
+            <a href="/" class="brand">Nova Bank</a>
+            <button id="logout" class="secondary" type="button" hidden>Sign out</button>
+        </div>
+    </header>
+    <main class="shell">
+        <p id="status" role="status" aria-live="polite" hidden></p>
+        <section id="welcome">
+            <h1>Online banking demo</h1>
+            <p>Practice transfers with demo funds. Use a fictional email and a unique password.</p>
+            <div class="grid">
+                <form id="login" class="card">
+                    <h2>Sign in</h2>
+                    <label>Email <input name="email" type="email" maxlength="254" autocomplete="username" required></label>
+                    <label>Password <input name="password" type="password" maxlength="128" autocomplete="current-password" required></label>
+                    <button>Sign in</button>
+                </form>
+                <form id="register" class="card">
+                    <h2>Open an account</h2>
+                    <label>Name <input name="displayName" maxlength="80" autocomplete="off" required></label>
+                    <label>Email <input name="email" type="email" maxlength="254" autocomplete="username" required></label>
+                    <label>Password (at least 12 characters)
+                        <input name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+                    </label>
+                    <button>Create account</button>
+                </form>
+            </div>
+        </section>
+        <section id="dashboard" hidden>
+            <h1 id="greeting">My account</h1>
+            <div class="grid">
+                <div class="card">
+                    <h2>Demo balance</h2>
+                    <div id="balance" class="balance"></div>
+                    <p>Account number <strong id="account-number"></strong></p>
+                    <form id="profile">
+                        <label>Display name <input name="displayName" maxlength="80" required></label>
+                        <button class="secondary">Save name</button>
+                    </form>
+                </div>
+                <form id="transfer" class="card">
+                    <h2>Send money</h2>
+                    <label>Recipient account number
+                        <input name="recipientAccount" inputmode="numeric" pattern="[0-9]{12}" minlength="12" maxlength="12" required>
+                    </label>
+                    <label>Amount in INR
+                        <input name="amount" inputmode="decimal" pattern="[0-9]{1,13}(\.[0-9]{1,2})?" maxlength="16" placeholder="250.00" required>
+                    </label>
+                    <button>Send demo funds</button>
+                </form>
+            </div>
+            <section class="card history">
+                <h2>Transaction history</h2>
+                <p id="empty-history" hidden>No transfers yet.</p>
+                <div class="table-wrap">
+                    <table id="history-table" hidden>
+                        <thead><tr><th scope="col">Date</th><th scope="col">Direction</th><th scope="col">Other account</th><th scope="col">Amount</th></tr></thead>
+                        <tbody id="history"></tbody>
+                    </table>
+                </div>
+                <button id="more" class="secondary" type="button" hidden>Load more</button>
+            </section>
+        </section>
+    </main>
+</body>
+</html>
